@@ -1,4 +1,4 @@
-package com.fomalhaut.kernix.viewModel
+package com.nikitazernyshkin.kernix.viewModel
 
 import android.app.AppOpsManager
 import android.app.Application
@@ -6,9 +6,9 @@ import android.app.usage.UsageStatsManager
 import android.content.Context
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
-import com.fomalhaut.kernix.ProcessInfo
-import com.fomalhaut.kernix.ProcessParser
-import com.fomalhaut.kernix.ShellExecutor
+import com.nikitazernyshkin.kernix.ProcessInfo
+import com.nikitazernyshkin.kernix.ProcessParser
+import com.nikitazernyshkin.kernix.ShellExecutor
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.asStateFlow

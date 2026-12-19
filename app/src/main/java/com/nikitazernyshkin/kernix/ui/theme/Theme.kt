@@ -1,4 +1,4 @@
-package com.fomalhaut.kernix.ui.theme
+package com.nikitazernyshkin.kernix.ui.theme
 
 import android.app.Activity
 import android.os.Build

@@ -1,4 +1,4 @@
-package com.fomalhaut.kernix
+package com.nikitazernyshkin.kernix
 
 import org.junit.Test
 

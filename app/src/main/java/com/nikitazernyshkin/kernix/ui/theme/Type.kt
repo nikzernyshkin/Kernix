@@ -1,4 +1,4 @@
-package com.fomalhaut.kernix.ui.theme
+package com.nikitazernyshkin.kernix.ui.theme
 
 import androidx.compose.material3.Typography
 import androidx.compose.ui.text.TextStyle

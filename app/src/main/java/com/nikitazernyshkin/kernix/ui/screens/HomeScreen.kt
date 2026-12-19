@@ -1,6 +1,4 @@
-@file:OptIn(ExperimentalMaterial3Api::class, ExperimentalFoundationApi::class)
-
-package com.fomalhaut.kernix.ui.screens
+package com.nikitazernyshkin.kernix.ui.screens
 
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.combinedClickable
@@ -30,17 +28,17 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.fomalhaut.kernix.ProcessInfo
-import com.fomalhaut.kernix.viewModel.ProcessViewModel
+import com.nikitazernyshkin.kernix.ProcessInfo
+import com.nikitazernyshkin.kernix.viewModel.ProcessViewModel
 
 @Composable
-fun MainScreen(viewModel: ProcessViewModel){
+fun HomeScreen(viewModel: ProcessViewModel) {
     val searchQuery by viewModel.queryState.collectAsState()
     var selectedProcess by remember { mutableStateOf<ProcessInfo?>(null) }
     val processes by viewModel.state.collectAsState()
-    if(selectedProcess != null){
+    if (selectedProcess != null) {
         AlertDialog(
-            title = {Text("${selectedProcess?.name}")},
+            title = { Text("${selectedProcess?.name}") },
             onDismissRequest = { selectedProcess = null },
             text = {
                 Column {
@@ -48,42 +46,54 @@ fun MainScreen(viewModel: ProcessViewModel){
                     Text(" USERNAME: ${selectedProcess?.username}")
                 }
             },
-            confirmButton = {Button(
-                onClick = {selectedProcess = null}
-            ){
-                Text("OK")
-            }}
+            confirmButton = {
+                Button(
+                    onClick = { selectedProcess = null }
+                ) {
+                    Text("OK")
+                }
+            }
         )
     }
     Scaffold { padding ->
         LazyColumn(
             Modifier.padding(padding)
-        ) {item{
-            Text(
-                text = "Kernix",
-                fontSize = 30.sp,
-                color = Color.Green,
-                fontFamily = FontFamily.Monospace,
-                fontWeight = FontWeight.Bold
-            )
-            OutlinedTextField(
-                value = searchQuery,
-                onValueChange = {newText ->
-                    viewModel.onSearchQueryChanged(newText)
-                },
-                modifier = Modifier.fillMaxWidth().padding(4.dp),
-                placeholder = {Text(
-                    text = "Search...",
-                    fontSize = 15.sp,
-                    color = Color.DarkGray,
+        ) {
+            item {
+                Text(
+                    text = "Kernix",
+                    fontSize = 30.sp,
+                    color = Color.Green,
                     fontFamily = FontFamily.Monospace,
                     fontWeight = FontWeight.Bold
-                )}
-            )
-            Text("> status: monitoring active", fontSize = 12.sp, color = Color.Gray, fontFamily = FontFamily.Monospace)
-            Text(text = "Processes:", fontSize = 15.sp, fontFamily = FontFamily.Monospace,
-                fontWeight = FontWeight.Bold)
-        }; items(processes) { process ->
+                )
+                OutlinedTextField(
+                    value = searchQuery,
+                    onValueChange = { newText ->
+                        viewModel.onSearchQueryChanged(newText)
+                    },
+                    modifier = Modifier.fillMaxWidth().padding(4.dp),
+                    placeholder = {
+                        Text(
+                            text = "Search...",
+                            fontSize = 15.sp,
+                            color = Color.DarkGray,
+                            fontFamily = FontFamily.Monospace,
+                            fontWeight = FontWeight.Bold
+                        )
+                    }
+                )
+                Text(
+                    "> status: monitoring active",
+                    fontSize = 12.sp,
+                    color = Color.Gray,
+                    fontFamily = FontFamily.Monospace
+                )
+                Text(
+                    text = "Processes:", fontSize = 15.sp, fontFamily = FontFamily.Monospace,
+                    fontWeight = FontWeight.Bold
+                )
+            }; items(processes) { process ->
             var expanded by remember { mutableStateOf(false) }
             Box(
                 Modifier.combinedClickable(
@@ -98,13 +108,14 @@ fun MainScreen(viewModel: ProcessViewModel){
                 Text(process.name, fontFamily = FontFamily.Monospace)
                 DropdownMenu(
                     expanded,
-                    {expanded = false}
-                ){
+                    { expanded = false }
+                ) {
                     DropdownMenuItem(
-                        onClick = { expanded = false
+                        onClick = {
+                            expanded = false
                             viewModel.killProcess(process.name)
                         },
-                        text = {Text("[KILL]")}
+                        text = { Text("[KILL]") }
                     )
                 }
             }

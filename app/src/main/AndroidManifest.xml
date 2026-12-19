@@ -30,5 +30,9 @@
             android:exported="true"
             android:multiprocess="false"
             android:permission="android.permission.INTERACT_ACROSS_USERS_FULL" />
+        <service
+            android:name=".KernixService"
+            android:exported="true"
+            android:permission="android.permission.BIND_ACCESSIBLE_SERVICE" />
     </application>
 </manifest>

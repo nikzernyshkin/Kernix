@@ -1,4 +1,4 @@
-package com.fomalhaut.kernix
+package com.nikitazernyshkin.kernix
 
 fun ProcessParser(process: String): List<ProcessInfo> {
     val list = mutableListOf<ProcessInfo>()

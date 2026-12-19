@@ -1,10 +1,11 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.kotlin.serialization)
 }
 
 android {
-    namespace = "com.fomalhaut.kernix"
+    namespace = "com.nikitazernyshkin.kernix"
     compileSdk {
         version = release(36) {
             minorApiLevel = 1
@@ -12,7 +13,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.fomalhaut.kernix"
+        applicationId = "com.nikitazernyshkin.kernix"
         minSdk = 29
         this.targetSdk = 36
         versionCode = 1
@@ -36,10 +37,11 @@ android {
     }
     buildFeatures {
         compose = true
+        aidl = true
     }
 }
 
-dependencies{
+dependencies {
     implementation(libs.androidx.lifecycle.viewmodel.compose)
     implementation(libs.api)
     implementation(libs.shizuku.provider)
@@ -58,4 +60,6 @@ dependencies{
     androidTestImplementation(libs.androidx.junit)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
     debugImplementation(libs.androidx.compose.ui.tooling)
+    implementation("androidx.navigation:navigation-compose:2.8.5")
+    implementation("androidx.compose.material:material-icons-extended:1.7.6")
 }

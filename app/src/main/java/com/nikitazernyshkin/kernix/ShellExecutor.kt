@@ -1,6 +1,6 @@
 @file:Suppress("DEPRECATION")
 
-package com.fomalhaut.kernix
+package com.nikitazernyshkin.kernix
 
 import android.util.Log
 import rikka.shizuku.Shizuku.newProcess
