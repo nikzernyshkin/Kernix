@@ -4,43 +4,45 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Search
+import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.outlined.Home
 import androidx.compose.material.icons.outlined.Person
 import androidx.compose.material.icons.outlined.Search
+import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.ui.graphics.vector.ImageVector
-import kotlinx.serialization.Serializable
+import com.nikitazernyshkin.kernix.R
 
-sealed interface Route {
-    @Serializable
-    data object Home : Route
-    @Serializable
-    data object Search : Route
-    @Serializable
-    data object Profile : Route
-}
-
-enum class TopLevelScreen(
-    val route: Route,
-    val title: String,
-    val selectedIcon: ImageVector,
-    val unselectedIcon: ImageVector
-) {
-    Home(
-        route = Route.Home,
-        title = "Главная",
-        selectedIcon = Icons.Filled.Home,
-        unselectedIcon = Icons.Outlined.Home
-    ),
-    Search(
-        route = Route.Search,
-        title = "Поиск",
-        selectedIcon = Icons.Filled.Search,
-        unselectedIcon = Icons.Outlined.Search
-    ),
-    Profile(
-        route = Route.Profile,
-        title = "Профиль",
-        selectedIcon = Icons.Filled.Person,
-        unselectedIcon = Icons.Outlined.Person
+val topLevelScreens =
+    listOf(
+        Screen.Home,
+        Screen.Search,
+        Screen.Processes,
+        Screen.Settings,
     )
-}
+
+val Screen.labelRes: Int
+    get() =
+        when (this) {
+            Screen.Home -> R.string.nav_home
+            Screen.Search -> R.string.nav_search
+            Screen.Processes -> R.string.nav_processes
+            Screen.Settings -> R.string.nav_settings
+        }
+
+val Screen.icon: ImageVector
+    get() =
+        when (this) {
+            Screen.Home -> Icons.Outlined.Home
+            Screen.Search -> Icons.Outlined.Search
+            Screen.Processes -> Icons.Outlined.Person
+            Screen.Settings -> Icons.Outlined.Settings
+        }
+
+val Screen.iconFilled: ImageVector
+    get() =
+        when (this) {
+            Screen.Home -> Icons.Filled.Home
+            Screen.Search -> Icons.Filled.Search
+            Screen.Processes -> Icons.Filled.Person
+            Screen.Settings -> Icons.Filled.Settings
+        }

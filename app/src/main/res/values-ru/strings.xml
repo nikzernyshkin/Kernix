@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Kernix</string>
+    <string name="nav_home">Главная</string>
+    <string name="nav_search">Поиск</string>
+    <string name="nav_processes">Процессы</string>
+    <string name="nav_settings">Настройки</string>
+    <string name="screen_home">Главная</string>
+    <string name="screen_processes">Процессы</string>
+    <string name="processes_header">Процессы:</string>
+    <string name="processes_count">Всего: %1$d</string>
+    <string name="process_pid">PID: %1$d</string>
+    <string name="process_username">USERNAME: %1$s</string>
+    <string name="kill">[ЗАВЕРШИТЬ]</string>
+    <string name="ok">ОК</string>
+    <string name="search_placeholder">Поиск...</string>
+    <string name="search_hint">Введите часть имени процесса</string>
+    <string name="search_empty">Ничего не найдено</string>
+    <string name="search_found">Найдено: %1$d</string>
+    <string name="search_clear">Очистить</string>
+    <string name="settings_title">Настройки</string>
+    <string name="settings_language">Язык</string>
+    <string name="settings_language_system">Системный</string>
+    <string name="settings_language_russian">Русский</string>
+    <string name="settings_language_english">English</string>
+    <string name="settings_navigation_style">Нижняя панель</string>
+    <string name="settings_nav_classic">Обычная</string>
+    <string name="settings_nav_slim">Тонкая (иконки)</string>
+    <string name="settings_nav_floating">Плавающая</string>
+    <string name="home_title">Состояние системы</string>
+    <string name="home_cpu">Процессор</string>
+    <string name="home_gpu">Графика</string>
+    <string name="home_ram">Память</string>
+    <string name="home_storage">Хранилище</string>
+    <string name="home_battery">Батарея</string>
+    <string name="home_load">Нагрузка</string>
+    <string name="home_temperature">Температура</string>
+    <string name="home_used">Использовано</string>
+    <string name="home_free">Свободно</string>
+    <string name="home_level">Уровень</string>
+    <string name="home_percent_value">%1$d%%</string>
+    <string name="home_temp_value">%1$.1f°C</string>
+    <string name="home_mb_value">%1$d / %2$d МБ</string>
+    <string name="home_gb_value">%1$.1f / %2$.1f ГБ</string>
+</resources>

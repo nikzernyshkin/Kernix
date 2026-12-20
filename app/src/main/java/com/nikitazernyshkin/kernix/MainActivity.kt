@@ -24,6 +24,8 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        AppSettings.init(applicationContext)
+        AppSettings.applyLocale(this)
 
         Shizuku.addRequestPermissionResultListener(permissionListener)
 
