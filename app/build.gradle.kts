@@ -5,6 +5,10 @@ plugins {
 }
 
 android {
+    dependenciesInfo {
+            includeInApk = false
+            includeInBundle = false
+        }
     signingConfigs {
             create("release") {
                 storeFile = file("release-key.jks")
