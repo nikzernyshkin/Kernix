@@ -5,6 +5,14 @@ plugins {
 }
 
 android {
+    signingConfigs {
+            create("release") {
+                storeFile = file("release-key.jks")
+                storePassword = "162534"
+                keyAlias = "my-key-alias"
+                keyPassword = "162534"
+            }
+    }
     namespace = "com.nikitazernyshkin.kernix"
     compileSdk {
         version = release(36) {
